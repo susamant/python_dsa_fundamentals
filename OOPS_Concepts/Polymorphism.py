@@ -184,4 +184,38 @@ except Exception as e:
 
 
 # Method Overloading
+# Python doesn't support method overloading actually, it calls the last method always
+
+class Calculator:
+
+    def add(self, a, b):
+        return a + b
+
+    def add(self, a,b,c):
+        return a+b+c
+
+
+cal = Calculator()
+
+print(cal.add(10,20,30))
+
+# If you really want to implement method overloading, then use keyword argument or variable argument
+
+class Shape:
+    def area(self, a, b=None):
+        if b is None:
+            return a * a
+        else:
+            return a * b
+
+s = Shape()
+
+print("Circle: ", s.area(10))
+print("Rectangle: ", s.area(10,20))
+
+
+# Operator Overloading
+
+
+
 
